@@ -1,0 +1,173 @@
+# ==============================
+# STRUKTUR FOLDER
+# ==============================
+# project/
+# │ app.py
+# │
+# ├── templates/
+# │   ├── base.html
+# │   ├── home.html
+# │   ├── about.html
+# │   ├── produk.html
+# │   ├── kontak.html
+# │   └── hasil.html
+# │
+# └── static/
+#     └── style.css
+
+# ==============================
+# app.py
+# ==============================
+from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return render_template('home.html')
+
+@app.route('/about')
+def about():
+    return render_template('about.html')
+
+@app.route('/produk')
+def produk():
+    produk_list = [
+        {"nama": "Website Template", "deskripsi": "Template website siap pakai", "harga": "Rp150.000"},
+        {"nama": "E-book Bisnis Digital", "deskripsi": "Panduan memulai bisnis online", "harga": "Rp75.000"},
+        {"nama": "Jasa Desain Logo", "deskripsi": "Desain logo profesional", "harga": "Rp200.000"}
+    ]
+    return render_template('produk.html', produk=produk_list)
+
+@app.route('/kontak', methods=['GET', 'POST'])
+def kontak():
+    if request.method == 'POST':
+        nama = request.form['nama']
+        email = request.form['email']
+        return render_template('hasil.html', nama=nama, email=email)
+    return render_template('kontak.html')
+
+if __name__ == '__main__':
+    app.run(debug=True)
+
+# ==============================
+# templates/base.html
+# ==============================
+"""
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profil Usaha Digital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/produk">Produk</a>
+        <a href="/kontak">Kontak</a>
+    </nav>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
+"""
+
+# ==============================
+# templates/home.html
+# ==============================
+"""
+{% extends 'base.html' %}
+{% block content %}
+<h1>Selamat Datang di Usaha Digital Kami</h1>
+<p>Kami menyediakan berbagai produk digital berkualitas untuk membantu bisnis Anda berkembang.</p>
+{% endblock %}
+"""
+
+# ==============================
+# templates/about.html
+# ==============================
+"""
+{% extends 'base.html' %}
+{% block content %}
+<h2>Nama Usaha: Tinta Imajinasi</h2>
+<p>Latar Belakang:Buku mewarnai digital yang dirancang untuk anak-anak dan remaja dengan berbagai ilustrasi kreatif dan menarik. Cocok untuk melatih kreativitas, imajinasi, dan mengisi waktu luang..</p>
+<p>Visi: Menjadi penyedia solusi digital terbaik.</p>
+<p>Misi: Memberikan produk berkualitas dan layanan terbaik.</p>
+{% endblock %}
+"""
+
+# ==============================
+# templates/produk.html
+# ==============================
+"""
+{% extends 'base.html' %}
+{% block content %}
+<h2>Produk Kami</h2>
+<ul>
+{% for p in produk %}
+    <li>
+        <b>{{ p.nama }}</b><br>
+        {{ p.deskripsi }}<br>
+        Harga: {{ p.harga }}
+    </li>
+{% endfor %}
+</ul>
+{% endblock %}
+"""
+
+# ==============================
+# templates/kontak.html
+# ==============================
+"""
+{% extends 'base.html' %}
+{% block content %}
+<h2>Kontak Kami</h2>
+<form method="POST">
+    Nama: <input type="text" name="nama" required><br>
+    Email: <input type="email" name="email" required><br>
+    <button type="submit">Kirim</button>
+</form>
+{% endblock %}
+"""
+
+# ==============================
+# templates/hasil.html
+# ==============================
+"""
+{% extends 'base.html' %}
+{% block content %}
+<h2>Data Terkirim</h2>
+<p>Nama: {{ nama }}</p>
+<p>Email: {{ email }}</p>
+{% endblock %}
+"""
+
+# ==============================
+# static/style.css
+# ==============================
+"""
+body {
+    font-family: Arial;
+    background-color: #f4f4f4;
+}
+
+nav {
+    background: #333;
+    padding: 10px;
+}
+
+nav a {
+    color: white;
+    margin-right: 10px;
+    text-decoration: none;
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 8px;
+}
+"""
